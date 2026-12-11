@@ -128,7 +128,7 @@ textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:14
 .track .icr .ic{width:13px;height:13px}
 .legend .lg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#1b2133}
 .wxc{color:var(--ink)}.mens{color:#d6455d;font-size:10px;letter-spacing:-1px}
-.log td.dt{white-space:nowrap}.log td.dt>span{display:inline-block;vertical-align:middle;margin-right:4px}.log td.dt .wxc .ic{display:inline-block}
+.log td.dt{white-space:nowrap}.log td.dt>span:first-child{min-width:5.6em}.log td.dt .wxc{width:20px;height:17px}.log td.dt>span{display:inline-block;vertical-align:middle;margin-right:4px}.log td.dt .wxc .ic{display:inline-block}
 .slot .sc em{color:var(--sub);font-size:13px;font-style:normal}
 /* VAS */
 .vas{margin-top:10px}
@@ -146,6 +146,7 @@ textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:14
 .opts.row .opt{justify-content:center;text-align:center;font-size:14px;padding:6px 4px;line-height:1.3}
 .card .opts.row .opt{font-size:15px}
 .vsel{font-size:14px;min-height:44px;max-width:11em;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 8px}
+.setrow>.muted{flex-basis:100%}
 .setrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
 /* まとめて話す */
 .tag{cursor:default;font-size:14px;min-height:36px;padding:4px 12px}
@@ -675,7 +676,7 @@ function renderChart(){const has=Object.keys(recs).length>0,data=has?recs:sample
    <div class="fig"><svg id="fig" role="img" aria-label="気分と睡眠時間の推移"></svg></div>
    <div class="legend"><span><i style="background:var(--night)"></i>睡眠</span><span><i style="background:var(--night);opacity:.55;height:7px"></i>昼寝（13時から、長さのみ）</span><span><i style="background:#4fb8e8;height:5px"></i>外出（上の線）</span>${PAL.map(([k,l,c])=>`<span><b class="lg" style="background:${c}">${ico(k,13)}</b>${esc(l)}</span>`).join('')}${showMens?'<span><i style="background:#d6455d;height:5px;opacity:.7"></i>月経（日付の横の●と、気分グラフの下の赤い線）</span>':''}<span><b class="mk a" style="position:static">不</b>不安が強かった時間帯</span><span><b class="mk i" style="position:static">イ</b>イライラが強かった時間帯</span></div>
    <div class="scroll"><table class="log"><thead><tr><th>日付</th><th><div class="axis">${[0,3,6,9,12,15,18,21,24].map((h,i)=>`<span style="left:${i*12.5}%">${h}</span>`).join('')}</div></th><th>睡眠</th><th>中途<br>覚醒</th><th>熟眠感</th><th>昼寝</th><th>気分</th><th>意欲</th><th>不安</th><th>イライラ</th>${showApp?'<th>食欲</th>':''}${showMan?'<th>躁の<br>サイン</th>':''}<th>体の不調</th><th>薬</th><th>食事</th><th>したこと・伝えたいこと</th><th></th></tr></thead>
-   <tbody>${rows.map((r,i)=>{const s=slp(r),nx=rows[i+1]&&!rows[i+1].none?rows[i+1]:data[addD(r.date,1)];return `<tr><td class="dt"><span>${esc(fmtD(r.date))}</span>${showWx&&r.wx?`<span class="wxc" title="${esc(labelOf(QK.wx,r.wx))}">${ico(r.wx,17)}</span>`:''}${showMens&&r.mens?`<span class="mens" title="月経：${esc(labelOf(QK.mens,r.mens))}">${'●'.repeat(r.mens)}</span>`:''}</td><td>${trackHTML(r,nx)}</td>
+   <tbody>${rows.map((r,i)=>{const s=slp(r),nx=rows[i+1]&&!rows[i+1].none?rows[i+1]:data[addD(r.date,1)];return `<tr><td class="dt"><span>${esc(fmtD(r.date))}</span>${showWx?`<span class="wxc" title="${r.wx?esc(labelOf(QK.wx,r.wx)):''}">${r.wx?ico(r.wx,17):''}</span>`:''}${showMens&&r.mens?`<span class="mens" title="月経：${esc(labelOf(QK.mens,r.mens))}">${'●'.repeat(r.mens)}</span>`:''}</td><td>${trackHTML(r,nx)}</td>
      <td class="n">${s==null?'':Math.floor(s/60)+':'+pad(s%60)}</td><td class="n">${r.awak==null?'':r.awak>=3?'3+':r.awak}</td><td class="sqm">${r.sq==null?'':SQM[r.sq]}</td><td class="n">${r.nap?r.nap+'分':r.nap===0?'0':''}</td>
      <td>${(m=>m==null?'':`<span class="mc" style="background:${mcol(m)}">${m>0?'+':''}${m}</span>`)(mvOf(r))}</td><td class="n">${r.mot??''}</td><td class="n">${r.anx??''}</td><td class="n">${r.irr??''}</td>
      ${showApp?`<td>${r.app==null?'':APP[r.app]}</td>`:''}${showMan?`<td title="${esc((r.mania||[]).map(k=>ML[k]).join('、'))}">${r.mania==null?'':r.mania.length?'あり('+r.mania.length+')':'なし'}</td>`:''}
