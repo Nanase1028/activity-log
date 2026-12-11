@@ -97,19 +97,38 @@ textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:14
 /* 日中の活動 */
 .pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .pc{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:44px;font-size:14px}
-.pc i{width:16px;height:16px;border-radius:4px;background:var(--c);flex:none}
+.pc i{width:26px;height:26px;border-radius:50%;background:var(--c);flex:none;display:inline-grid;place-items:center;color:#1b2133}
 .pc.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
 .slots{display:grid;gap:6px;margin-top:10px}
 .slot{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
 .slot.isout{box-shadow:inset 0 4px 0 #4fb8e8}
 .sbtn{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:stretch;border:0;background:none;padding:0;min-height:52px;text-align:left}
+.slot2{border:0;border-radius:14px;padding:8px 10px 10px}
+.slot2 .s2h b{color:#1b2133}.slot2 .s2h small{color:#3d4763}
+.slot2.night .s2h b{color:#fff}.slot2.night .s2h small{color:#c9d2f2}
+.slot2 .pgb{border-color:rgba(27,33,51,.12)}.slot2 .pgb:not(.on){background:rgba(255,255,255,.82);color:#4a5370}
+.slot2 .otog:not(.on){background:rgba(255,255,255,.82);color:#4a5370;border-color:transparent}
+.slot2.isout{box-shadow:inset 0 0 0 3px #4fb8e8}
+.s2h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.s2h b{font-size:16px}.s2h small{color:var(--sub);font-size:13px;flex:1}
+.s2h .otog{border:1px solid var(--line);border-radius:999px;min-height:40px;display:inline-flex;align-items:center;gap:4px}
+.pg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+@media(max-width:560px){.pg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pgb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--sub);padding:4px 2px}
+.pgb span{font-size:12px;line-height:1.15;text-align:center}
+.pgb.on{background:var(--c);border-color:#1b2133;color:#1b2133;font-weight:700}
 .otog{border:0;border-left:1px solid var(--line);background:var(--bg);padding:0 12px;min-width:64px;font-size:13px;color:var(--sub)}
 .otog.on{background:#4fb8e8;color:#fff;font-weight:700}
 .note{width:100%;margin-top:8px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .when{margin-top:8px}
 .slot .sl{padding:8px 10px;font-weight:700;background:var(--chip);line-height:1.2}.slot .sl small{display:block;font-weight:400;color:var(--sub);font-size:13px}
 .slot .sc{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px 8px}
-.slot .sc i{font-style:normal;font-size:13px;padding:3px 8px;border-radius:6px;color:#1b2133}
+.slot .sc i{font-style:normal;font-size:13px;padding:3px 8px;border-radius:6px;color:#1b2133;display:inline-flex;align-items:center;gap:4px}
+.ic{display:block;flex:none}
+.track .icr{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:1px;z-index:1;color:#1b2133;pointer-events:none}
+.track .icr .ic{width:13px;height:13px}
+.legend .lg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#1b2133}
+.wxc{color:var(--ink)}.mens{color:#d6455d;font-size:10px;letter-spacing:-1px}
+.log td.dt{white-space:nowrap}.log td.dt>span{display:inline-block;vertical-align:middle;margin-right:4px}.log td.dt .wxc .ic{display:inline-block}
 .slot .sc em{color:var(--sub);font-size:13px;font-style:normal}
 /* VAS */
 .vas{margin-top:10px}
@@ -126,6 +145,7 @@ textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:14
 .opts.row{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
 .opts.row .opt{justify-content:center;text-align:center;font-size:14px;padding:6px 4px;line-height:1.3}
 .card .opts.row .opt{font-size:15px}
+.vsel{font-size:14px;min-height:44px;max-width:11em;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 8px}
 .setrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0}
 /* まとめて話す */
 .tag{cursor:default;font-size:14px;min-height:36px;padding:4px 12px}
@@ -173,7 +193,7 @@ table.log{border-collapse:collapse;min-width:1180px;width:100%;font-size:14px}
 .pr .prh b{font-size:22px}.pr .prh .nm{min-width:220px;border-bottom:1px solid #1b2133}
 .pr .stats{margin:6px 0;gap:8px}.pr .stat{padding:6px 10px}.pr .stat b{font-size:20px}
 .pr .fig{min-height:240px;margin:2px 0 6px}
-.pr table.log{min-width:0;font-size:12px}.pr .track,.pr .axis{width:360px}.pr .log td{padding:3px 5px}.pr .log td.memo{min-width:190px;max-width:240px;font-size:11px}
+.pr table.log{min-width:0;font-size:12px}.pr .track,.pr .axis{width:340px}#prT{width:1360px}.pr .scroll{overflow:visible}.pr .log td.bd{min-width:96px;font-size:11px}.pr .log td{padding:3px 5px}.pr .log td.memo{min-width:190px;max-width:240px;font-size:11px}
 .lcat{font-size:15px;color:var(--sub);margin:22px 0 8px;font-weight:700}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
 .lk{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:inherit;text-decoration:none;background:var(--bg)}
@@ -243,6 +263,20 @@ const use=n=>claudeReady.then(c=>{try{return c?Promise.resolve(window.claude.use
 /* ---------- 項目の定義 ---------- */
 const ACT=[['out','外出','#4fb8e8'],['work','仕事・学校・通所','#9ed69a'],['study','勉強','#d4b48c'],['chore','家事・用事','#f6d36b'],['exer','運動','#ffb070'],['hobby','趣味・楽しみ','#c6b3ea'],['people','人と過ごす','#ef8a7e'],['game','ゲーム・ネット・スマホ','#f6a3c6'],['rest','休養・横になる','#c3c8d6']];
 const PAL=ACT.filter(a=>a[0]!=='out');
+const ICO={work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12.5h18"/>',
+ study:'<path d="M3 6c3-1.2 6-1 9 1 3-2 6-2.2 9-1v13c-3-1.2-6-1-9 1-3-2-6-2.2-9-1z"/><path d="M12 7v13"/>',
+ chore:'<path d="M15 3l-3.5 9M6 12h10l2 9H4z"/><path d="M9 16v5M13 16v5"/>',
+ exer:'<circle cx="15" cy="4.5" r="2"/><path d="M8 21l3.5-6.5-2.5-3 3.5-3.5 3 3.5h3.5M6.5 11.5l3-3"/>',
+ hobby:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-1.2-1-1.6-1-2.6s.9-1.5 2-1.5h2.2A3.8 3.8 0 0 0 21 11.2C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+ people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.8.1 5 2 5 4.9"/>',
+ game:'<rect x="2" y="7.5" width="20" height="10" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="13.5" r=".9"/>',
+ rest:'<path d="M3 19V7M3 15h18v4M21 15v-2.5a3 3 0 0 0-3-3h-7V15"/><circle cx="7" cy="12" r="1.8"/>',
+ out:'<path d="M13 3H6v18h7"/><path d="M10 12h11M17 8l4 4-4 4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 18z"/>',
+ rain:'<path d="M7 14h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
+ snow:'<path d="M7 13h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 13z"/><path d="M8 17v.01M12 19v.01M16 17v.01M10 21v.01M14 21v.01" stroke-width="2.6"/>'};
+const ico=(k,z)=>ICO[k]?`<svg class="ic" viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`:'';
 const AC=Object.fromEntries(ACT.map(a=>[a[0],a[2]])),AL=Object.fromEntries(ACT.map(a=>[a[0],a[1]]));
 const SLOTS=[[6,'朝'],[9,'午前'],[12,'昼'],[15,'午後'],[18,'夕方'],[21,'夜']];
 const MANIA=[['nosleep','眠らなくても元気だった',/眠らなくても|寝なくても|眠くならな/],['talk','いつもよりおしゃべりだった',/しゃべ|話が止まら|話しすぎ|多弁/],['ideas','考えが次々に浮かんだ',/考えが|アイデア|次々|頭が回/],['spend','お金を使いすぎた',/お金|買いすぎ|浪費|散財|買い物しすぎ/],['big','自分がとてもすごいと感じた',/すごい|偉い|何でもできる|万能|天才/],['busy','じっとしていられなかった',/じっとして|落ち着かな|動き回|予定を詰め/]];
@@ -287,7 +321,7 @@ function actP(raw){const s=norm(raw),TW=[[/1日中|1日じゅう/g,[6,9,12,15,18
   const v={},conf=[];marks.forEach((k,j)=>{const st=j===0?Math.max(0,...['。','、','!','?'].map(c=>s.lastIndexOf(c,k.i-1)+1)):k.i,seg=s.slice(st,j+1<marks.length?marks[j+1].i:s.length);const cats=ACTW.filter(a=>a[1].test(seg)).map(a=>a[0]);
     if(!cats.length)return;k.sl.forEach(h=>{v[h]=[...new Set([...(v[h]||[]),...cats])]});conf.push(k.w+(k.w==='1日中'?'、':'は')+cats.map(c=>AL[c]).join('と'))});
   return conf.length?{v,conf:conf.join('、')}:null}
-const KW={bed:/寝た|寝て|寝ま|寝る|眠りについ|眠りま|布団に|就寝|ベッドに/,wake:/起きた|起きて|起きま|目が覚めた|目が覚めま|目覚め|起床/,awak:/夜中|途中で|中途|何度か目|回目が覚め/,sq:/眠れ|ぐっすり|眠りが|熟睡/,nap:/昼寝|仮眠/,mv:/気分|落ち込|憂うつ|憂鬱|気持ち|ハイ|調子/,mot:/やる気|意欲/,anx:/不安|心配/,irr:/イライラ|いらいら|怒|腹が立/,app:/食欲/,med:/薬/,meal:/食べ|ごはん|ご飯|食事|朝食|昼食|夕食/};
+const KW={mens:/生理|月経/,wx:/天気|晴れ|晴天|雨|くもり|曇|雪/,bed:/寝た|寝て|寝ま|寝る|眠りについ|眠りま|布団に|就寝|ベッドに/,wake:/起きた|起きて|起きま|目が覚めた|目が覚めま|目覚め|起床/,awak:/夜中|途中で|中途|何度か目|回目が覚め/,sq:/眠れ|ぐっすり|眠りが|熟睡/,nap:/昼寝|仮眠/,mv:/気分|落ち込|憂うつ|憂鬱|気持ち|ハイ|調子/,mot:/やる気|意欲/,anx:/不安|心配/,irr:/イライラ|いらいら|怒|腹が立/,app:/食欲/,med:/薬/,meal:/食べ|ごはん|ご飯|食事|朝食|昼食|夕食/};
 function extractRule(text){const out={},sents=String(text).split(/[。！？!?\n、,]+/).filter(Boolean);
   for(const s of sents){const ts=times(s);if(!ts.length)continue;
     if(out.bed==null&&KW.bed.test(s)){const b=toMin(ts[0],'bed');if(b!=null)out.bed=b;if(ts[1]&&KW.wake.test(s)){const w=toMin(ts[1],'wake');if(w!=null)out.wake=w}continue}
@@ -314,6 +348,8 @@ function aiPrompt(text){return `精神科の患者さんが、1日のことを�
 - app: 食欲 3=いつもより多い 2=ふつう 1=少なめ 0=ほとんどない
 - mania: いつもと違う元気さの配列。nosleep=眠らなくても元気 talk=いつもよりおしゃべり ideas=考えが次々浮かぶ spend=お金を使いすぎ big=自分がとてもすごいと感じる busy=じっとしていられない。「なかった」と話したら []
 - body: 体の不調の配列。fatigue=だるさ・疲れやすさ headache=頭痛 palp=動悸 breath=息苦しさ dizzy=めまい・ふらつき stomach=胃の不調・吐き気 bowel=便秘・下痢 stiff=肩こり・体のこわばり sweat=汗が多い hotcold=ほてり・冷え tremor=手のふるえ mouth=口の渇き。「なかった」と話したら []
+- mens: 月経（生理）0=なし 1=少ない 2=ふつう 3=多い（話に出なければ null）
+- wx: 天気 sun=晴れ cloud=くもり rain=雨 snow=雪（話に出なければ null）
 - med: 服薬 2=全部飲めた 1=一部飲み忘れた 0=飲まなかった -1=処方なし
 - meal: 食事の回数 0〜3
 - act: 時間帯ごとの活動。キーは "6"(朝6-9時) "9"(午前) "12"(昼) "15"(午後) "18"(夕方) "21"(夜)、値は配列で out=外出 game=ゲーム・ネット・スマホ work=仕事・学校・通所 exer=運動 study=勉強 hobby=趣味・楽しみ chore=家事・用事 rest=休養・横になる people=人と過ごす。「午後」は "12" と "15" の両方
@@ -354,13 +390,15 @@ const Q=[
  {k:'app',l:'食欲',q:'食欲はありましたか？',ex:'「ふつう」「あまりなかった」「食べすぎた」',opts:[[3,'いつもより多い'],[2,'ふつう'],[1,'少なめ'],[0,'ほとんどない']],voice:[[/多い|多かった|食べすぎ|食べ過ぎ|たくさん|過食/,3],[/あまり|少な|いまいち/,1],[/ほとんど|全然|まったく|全く|ない|なかった/,0],[/ふつう|普通|あった|ある|いつも通り/,2]]},
  {k:'mania',type:'multi',items:MANIA,l:'いつもと違う元気さ（あてはまるものすべて）',q:'いつもと違う元気さはありましたか？あてはまるものを教えてください。',ex:'「なし」「眠らなくても元気だった」「お金を使いすぎた」'},
  {k:'body',type:'multi',items:BODY,l:'体の不調（あてはまるものすべて）',q:'体の不調はありましたか？あてはまるものを教えてください。',ex:'「なし」「だるくて頭痛がした」「動悸がした」'},
+ {k:'mens',opt:'mens',l:'月経（生理）',q:'今日は月経（生理）がありましたか？',ex:'「なかった」「ふつう」「多い」',opts:[[0,'なし'],[1,'少ない'],[2,'ふつう'],[3,'多い']],voice:[[/多い|多かった|たくさん|重い/,3],[/少な|少し|ちょっと/,1],[/ふつう|普通|あった|生理中|始まった|来た|きた/,2],[/なし|ない|なかった|終わった/,0]]},
  {k:'med',sec:'生活',l:'お薬',q:'お薬は飲めましたか？',ex:'「全部飲めた」「夜の分を忘れた」',opts:[[2,'全部飲めた'],[1,'一部飲み忘れた'],[0,'飲まなかった'],[-1,'処方なし']],voice:[[/処方なし|薬はない|飲む薬はない|もらってない/,-1],[/忘れ|一部|1回分|ひとつ/,1],[/飲まなかった|飲んでない|飲んでいない|飲めなかった/,0],[/全部|ちゃんと|飲んだ|飲めた|はい/,2]]},
  {k:'meal',l:'食事の回数',q:'食事は何回とれましたか？',ex:'「3食」「朝を抜いた」',opts:[[3,'3食'],[2,'2食'],[1,'1食'],[0,'食べていない']],voice:meal},
+ {k:'wx',opt:'wx',l:'天気',q:'今日の天気はどうでしたか？',ex:'「晴れ」「くもり」「雨」',opts:[['sun','晴れ'],['cloud','くもり'],['rain','雨'],['snow','雪']],ico:{sun:'sun',cloud:'cloud',rain:'rain',snow:'snow'},voice:[[/雪/,'snow'],[/雨/,'rain'],[/くもり|曇/,'cloud'],[/晴/,'sun']]},
  {k:'act',type:'act',l:'日中の過ごし方',q:'今日はどの時間帯に、何をして過ごしましたか？',ex:'「午前はゲーム、午後は散歩」「1日中家で休んでいた」。言い終えたら色の表で確認できます'},
  {k:'memo',type:'text',sec:'診察で伝えたいこと',l:'診察で伝えたいこと・聞きたいこと',q:'診察のときに伝えたいことや聞きたいことはありますか？お薬で気になることがあれば、それも教えてください。',ex:'「薬を飲むと夕方に眠くなる」「薬を減らせるか聞きたい」。話し終えたらボタンをもう一度押してください'}
 ];
 const QK=Object.fromEntries(Q.map(q=>[q.k,q]));
-let OPT={app:true,mania:true};try{OPT={...OPT,...JSON.parse(localStorage.getItem('kokoro-opt-v1')||'{}')}}catch(e){}
+let OPT={mens:false,wx:false};try{OPT={...OPT,...JSON.parse(localStorage.getItem('kokoro-opt-v1')||'{}')}}catch(e){}
 const saveOpt=()=>{try{localStorage.setItem('kokoro-opt-v1',JSON.stringify(OPT))}catch(e){}};
 const activeQ=()=>Q.filter(q=>!q.opt||OPT[q.opt]);
 const actStr=a=>{if(!a)return '—';const p=SLOTS.filter(([h])=>a[h]&&a[h].length).map(([h,l])=>l+'：'+a[h].map(k=>AL[k]).join('・'));return p.length?p.join('／'):'—'};
@@ -412,8 +450,25 @@ use('dictation').then(d=>{D=d;voiceChecked=true;if(D){
 }if(!S)render()});
 use('tts').then(t=>{T=t});
 let SAMPLE=null,sampleOff=false;use('sample').then(x=>{SAMPLE=x});
-const stopTTS=()=>{if(T){try{const p=T.stop();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
-function say(text){if(S&&S.mode==='voice'&&readAloud&&T){try{T.speak(text,{language:'ja'}).catch(()=>{})}catch(e){}}}
+/* 読み上げ：端末に自然な日本語の声があればそれを使い、なければ Claude の声を使う（選び直せる） */
+let VOX=null;try{VOX=localStorage.getItem('kokoro-voice')}catch(e){}
+const hasSS='speechSynthesis' in window;
+const jaVoices=()=>{try{return hasSS?speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)):[]}catch(e){return []}};
+const vScore=v=>(/Natural|Online|Neural|Premium|Enhanced|拡張/i.test(v.name)?4:0)+(/Google/i.test(v.name)?3:0)+(/Kyoko|O-Ren|Otoya|Nanami|Keita|Hattori|Sakura|Ayumi|Haruka|Ichiro/i.test(v.name)?2:0);
+const bestJa=()=>jaVoices().sort((a,b)=>vScore(b)-vScore(a))[0]||null;
+const claudeVoice=()=>hasClaude()&&!!T;
+function voiceChoice(){const vs=jaVoices();if(VOX==='claude'&&claudeVoice())return 'claude';if(VOX&&vs.some(v=>'b:'+v.name===VOX))return VOX;
+  const b=bestJa();if(b&&(vScore(b)>=2||!claudeVoice()))return 'b:'+b.name;return claudeVoice()?'claude':(b?'b:'+b.name:'')}
+const cleanSpeech=t=>String(t).replace(/（[^）]*）/g,'').replace(/[「」『』]/g,'').replace(/[・／]/g,'、').replace(/\s+/g,' ').trim();
+if(hasSS)try{speechSynthesis.onvoiceschanged=()=>{const v=$('#vsel');if(v)v.outerHTML=voiceSel()}}catch(e){}
+function voiceSel(){const vs=jaVoices().sort((a,b)=>vScore(b)-vScore(a)),c=voiceChoice();if(!vs.length&&!claudeVoice())return '';
+  return `<select id="vsel" class="vsel" aria-label="読み上げの声">${claudeVoice()?`<option value="claude"${c==='claude'?' selected':''}>Claude の声</option>`:''}${vs.map(v=>`<option value="${esc('b:'+v.name)}"${c==='b:'+v.name?' selected':''}>${esc(v.name.replace(/Microsoft |Google /,'').replace(/ - Japanese \(Japan\)|\(日本語.*\)/,''))}</option>`).join('')}</select>`}
+const stopTTS=()=>{if(T){try{const p=T.stop();if(p&&p.catch)p.catch(()=>{})}catch(e){}}if(hasSS)try{speechSynthesis.cancel()}catch(e){}};
+function speakNow(text){text=cleanSpeech(text);if(!text)return;const c=voiceChoice();
+  if(c==='claude'){try{T.speak(text,{language:'ja'}).catch(()=>{})}catch(e){}return}
+  if(!hasSS){if(T)try{T.speak(text).catch(()=>{})}catch(e){}return}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';const v=jaVoices().find(x=>'b:'+x.name===c);if(v)u.voice=v;u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
+function say(text){if(S&&(S.mode==='voice'||S.mode==='talk')&&readAloud)speakNow(text)}
 function micClick(){if(!D)return;if(listening){D.stop().catch(()=>{});return}
   clearTimeout(advT);stopTTS();buf='';const h=$('#heard');if(h)h.textContent='';
   D.start().catch(e=>{const c=String(e&&(e.code||e.message)||e);if(c.includes('not_granted')){denied=true;render()}else if(h){h.textContent='マイクを開始できませんでした。もう一度押すか、下から選んでください。'}});}
@@ -457,14 +512,16 @@ function crisisBox(){return crisis?`<div class="crisis" role="alert"><b>つら�
 function whenHTML(q,v){if(!(q.k==='anx'||q.k==='irr')||!(v>=1))return '';const tk=q.k+'T',a=S.rec[tk]||[];
   return `<div class="when"><span class="muted">とくに強かった時間帯（わかれば。いくつでも）</span><div class="chips" style="margin:6px 0 0">${SLOTS.map(([h,l])=>`<button class="chip${a.includes(h)?' on':''}" data-act="when" data-k="${tk}" data-q="${q.k}" data-v="${h}">${l}</button>`).join('')}</div></div>`}
 function optsHTML(q,v){const near=q.k==='nap'&&v!=null?q.opts.reduce((a,o)=>Math.abs(o[0]-v)<Math.abs(a[0]-v)?o:a)[0]:v;
-  return `<div class="opts${q.opts.length<=4?' row':''}" style="--n:${q.opts.length}">${q.opts.map(([o,l])=>`<button class="opt${near===o?' on':''}" data-act="pick" data-k="${q.k}" data-v='${esc(JSON.stringify(o))}'${q.color?` style="--c:${MC[o]}"`:''}>${q.color?'<i class="dot"></i>':''}${esc(l)}</button>`).join('')}</div>`+whenHTML(q,v)}
+  return `<div class="opts${q.opts.length<=4?' row':''}" style="--n:${q.opts.length}">${q.opts.map(([o,l])=>`<button class="opt${near===o?' on':''}" data-act="pick" data-k="${q.k}" data-v='${esc(JSON.stringify(o))}'${q.color?` style="--c:${MC[o]}"`:''}>${q.color?'<i class="dot"></i>':''}${q.ico?ico(q.ico[o],20):''}${esc(l)}</button>`).join('')}</div>`+whenHTML(q,v)}
 function vasHTML(q,v){return `<div class="vas"><div class="vlab"><span>とても<br>落ち込んでいる</span><span>ふつう</span><span>とても<br>高い</span></div>
   <div class="vtrack"><i class="mid"></i><input type="range" min="-50" max="50" step="1" value="${v??0}" data-k="${q.k}" class="${v==null?'unset':''}" aria-label="気分（-50 とても落ち込んでいる 〜 +50 とても高い）"></div>
   <div class="vval" id="vv-${q.k}">${v==null?'線の上の、今日の気分にあたるところをタップしてください':esc(labelOf(q,v))}</div></div>`}
 function multiHTML(q,v){return `<div class="opts"><button class="opt${Array.isArray(v)&&!v.length?' on':''}" data-act="mt" data-k="${q.k}" data-v="none">なし</button>${q.items.map(([k,l])=>`<button class="opt${v&&v.includes(k)?' on':''}" data-act="mt" data-k="${q.k}" data-v="${k}">${esc(l)}</button>`).join('')}</div>`}
-function actHTML(){const a=S.rec.act||{};return `<p class="muted" style="margin:4px 0 0">何をしていたかは、色を選んでから時間帯をタップ。家の外にいた時間帯は右の「外出」を押します。</p>
-  <div class="pal">${PAL.map(([k,l,c])=>`<button class="pc${S.brush===k?' on':''}" data-act="brush" data-v="${k}" style="--c:${c}"><i></i>${esc(l)}</button>`).join('')}<button class="pc${S.brush==='erase'?' on':''}" data-act="brush" data-v="erase" style="--c:transparent">消しゴム</button></div>
-  <div class="slots">${SLOTS.map(([h,l])=>{const all=a[h]||[],x=all.filter(k=>k!=='out'),o=all.includes('out');return `<div class="slot${o?' isout':''}"><button class="sbtn" data-act="slot" data-v="${h}"><span class="sl">${l}<small>${h}〜${h+3}時</small></span><span class="sc">${x.length?x.map(k=>`<i style="background:${AC[k]}">${esc(AL[k])}</i>`).join(''):'<em>タップして色を入れる</em>'}</span></button><button class="otog${o?' on':''}" data-act="outt" data-v="${h}" aria-pressed="${o}">外出</button></div>`}).join('')}</div>
+const SKY={6:'linear-gradient(100deg,#fde7d0,#dcedfb)',9:'linear-gradient(100deg,#d6ecfb,#bde2fa)',12:'linear-gradient(100deg,#b4ddf8,#9ad3f5)',15:'linear-gradient(100deg,#b9daf3,#f6e2c4)',18:'linear-gradient(100deg,#f8c9a0,#e9a2b8)',21:'linear-gradient(100deg,#34457a,#1c2547)'};
+const SHORT={work:'仕事・学校',study:'勉強',chore:'家事',exer:'運動',hobby:'趣味',people:'人と',game:'ゲーム',rest:'休養'};
+function actHTML(){const a=S.rec.act||{};return `<p class="muted" style="margin:4px 0 0">時間帯ごとに、していたことの絵を押します（いくつでも）。家の外にいたら「外出」も押します。</p>
+  <div class="slots">${SLOTS.map(([h,l])=>{const all=a[h]||[],o=all.includes('out');return `<div class="slot2${o?' isout':''}${h>=21?' night':''}" style="background:${SKY[h]}"><div class="s2h"><b>${l}</b><small>${h}〜${h+3}時</small><button class="otog${o?' on':''}" data-act="outt" data-v="${h}" aria-pressed="${o}">${ico('out',16)}外出</button></div>
+    <div class="pg">${PAL.map(([k,lb,c])=>{const on=all.includes(k);return `<button class="pgb${on?' on':''}" data-act="tg" data-h="${h}" data-v="${k}" aria-pressed="${on}" aria-label="${esc(l+'：'+lb)}" style="--c:${c}">${ico(k,22)}<span>${SHORT[k]}</span></button>`}).join('')}</div></div>`}).join('')}</div>
   <input type="text" class="note" id="actNote" value="${esc(S.rec.actNote||'')}" placeholder="具体的にしたこと（例：美術館に行った、映画館で映画を見た）" aria-label="具体的にしたこと">`}
 function memoHTML(v){return `<p class="muted" style="margin:4px 0 0">お薬で気になること、次の受診で聞きたいこと・相談したいことをメモしておくと、生活記録表とPDFにまとめて表示されます。</p>
   <div class="chips" style="margin:8px 0 0">${['お薬で気になること：','聞きたいこと：','相談したいこと：','特になし'].map(s=>`<button class="chip" data-act="madd" data-v="${esc(s)}">${esc(s.replace('：',''))}</button>`).join('')}</div>
@@ -482,6 +539,7 @@ function renderRec(){const el=$('#vRec');
     el.innerHTML=`<div id="crisisSlot">${crisisBox()}</div><div class="start"><h2>${esc(fmtD(pick))}の記録</h2>
     <p class="muted">${has?'この日はもう記録があります。開くと入力済みの内容から直せます。':'1日1回、夜に記録するのがおすすめです。'}</p>
     <div class="chips"><button class="chip${pick===today()?' on':''}" data-act="d0">今日</button><button class="chip${pick===addD(today(),-1)?' on':''}" data-act="d1">昨日</button><label class="chip">日付を選ぶ <input type="date" id="dpick" value="${pick}" max="${today()}"></label></div>
+    <div class="setrow"><span class="muted">追加で記録する項目</span><label class="chip"><input type="checkbox" id="oMens"${OPT.mens?' checked':''}>月経（生理）</label><label class="chip"><input type="checkbox" id="oWx"${OPT.wx?' checked':''}>天気</label></div>
     <div class="modes"><button class="mode" data-act="tap">${ICON.tap}<b>タップで記録</b><span>1ページの一覧で、選択肢を押して入力します</span></button>
     <button class="mode" data-act="voice"${vOK?'':' disabled'}>${ICON.mic}<b>声で1問ずつ</b><span>${esc(vNote)}</span></button>
     <button class="mode" data-act="talk">${ICON.talk}<b>まとめて話す</b><span>${vOK?'今日のことを自由に話すと、項目に振り分けて入力します。足りない項目だけあとで聞きます':'思いつくままに文章で書くと、項目に振り分けて入力します'}</span></button></div>
@@ -491,9 +549,9 @@ function renderRec(){const el=$('#vRec');
     <button class="go" data-act="tochart">生活記録表を見る</button><div class="foot"><button class="ghost" data-act="edit">入力を直す</button><button class="ghost" data-act="home">はじめの画面へ</button></div>`;return}
   const vp=D&&!denied?`<div class="voice"><button class="mic${listening?' live':''}" id="mic" data-act="mic" aria-label="話して答える">${ICON.mic}</button>
     <div><div id="micT" class="muted">${S.mode==='talk'?'ボタンを押して話してください（何回に分けてもかまいません）':'ボタンを押して答えてください'}</div><div class="heard" id="heard" aria-live="polite"></div></div></div>`:'';
-  if(S.mode==='talk'){el.innerHTML=`<div id="crisisSlot">${crisisBox()}</div><div class="card"><div class="qtop"><button class="ghost" data-act="home" aria-label="はじめの画面へ">←</button><span class="muted">${esc(fmtD(S.date))}の記録</span></div>
+  if(S.mode==='talk'){el.innerHTML=`<div id="crisisSlot">${crisisBox()}</div><div class="card"><div class="qtop"><button class="ghost" data-act="home" aria-label="はじめの画面へ">←</button><span class="muted" style="flex:1">${esc(fmtD(S.date))}の記録</span>${voiceSel()}</div>
     <h2 class="q">今日のことを、まとめて話してください</h2><p class="muted">順番は自由です。話した内容は、次のような項目に振り分けて記録されます。</p>
-    <div class="chips">${['寝た時刻・起きた時刻','夜中に起きたか','ぐっすり眠れたか','昼寝','気分・やる気','不安・イライラ','食欲','いつもと違う元気さ','体の不調','お薬','食事','午前・午後に何をしたか','診察で伝えたいこと'].filter(Boolean).map(t=>`<span class="chip tag">${t}</span>`).join('')}</div>
+    <div class="chips">${['寝た時刻・起きた時刻','夜中に起きたか','ぐっすり眠れたか','昼寝','気分・やる気','不安・イライラ','食欲','いつもと違う元気さ','体の不調',OPT.mens?'月経（生理）':'','お薬','食事',OPT.wx?'天気':'','午前・午後に何をしたか','診察で伝えたいこと'].filter(Boolean).map(t=>`<span class="chip tag">${t}</span>`).join('')}</div>
     ${vp}<textarea id="talk" rows="6" aria-label="話した内容" placeholder="例：きのうは11時半に寝て、6時に起きました。夜中に1回目が覚めた。気分は少し落ち込んでいて、午前はスマホ、午後は買い物に行きました。薬は全部飲めました。">${esc(S.talk||'')}</textarea>
     <button class="go" data-act="extract">話した内容から記録をつくる</button><p class="muted" id="exmsg" aria-live="polite">${SAMPLE&&!sampleOff?'読み取りにはClaudeを使います（はじめて使うときに確認が出ます）。':''}</p></div>`;return}
   if(S.mode==='tap'){let sec='';const miss=S.qs.filter(q=>q.type!=='text'&&!answered(q,S.rec[q.k])),nsrc=S.src?[...S.src].filter(k=>QK[k]&&(!QK[k].opt||OPT[QK[k].opt])).length:0;
@@ -515,7 +573,7 @@ function renderRec(){const el=$('#vRec');
   else body=optsHTML(q,val)+((q.k==='anx'||q.k==='irr')&&val>=1?`<button class="go" data-act="nx">これで次へ</button>`:'');
   const voice=vp;
   el.innerHTML=`<div id="crisisSlot">${crisisBox()}</div><div class="card"><div class="qtop"><button class="ghost" data-act="back" aria-label="前の質問">←</button><span class="muted">${S.i+1} / ${S.qs.length}</span><div class="bar"><i style="width:${pct}%"></i></div>
-    <button class="ghost" data-act="ra">${readAloud?'読み上げ オン':'読み上げ オフ'}</button></div>
+    <button class="ghost" data-act="ra">${readAloud?'読み上げ オン':'読み上げ オフ'}</button>${readAloud?voiceSel():''}</div>
     <h2 class="q">${esc(q.q)}</h2><p class="muted">声の例：${esc(q.ex)}</p>${voice}${body}
     <div class="foot"><button class="ghost" data-act="skip">この質問をとばす</button><button class="ghost" data-act="quit">ここまで保存して終える</button></div></div>`;
 }
@@ -532,6 +590,8 @@ $('#vRec').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
   else if(a==='brush'){S.brush=b.dataset.v;S.mode==='tap'?refreshBlock('act'):renderRec()}
   else if(a==='slot'){clearTimeout(advT);const h=b.dataset.v,act={...(S.rec.act||{})};let x=act[h]?[...act[h]]:[];
     if(S.brush==='erase')x=x.filter(k=>k==='out');else x=x.includes(S.brush)?x.filter(k=>k!==S.brush):[...x,S.brush];
+    if(x.length)act[h]=x;else delete act[h];S.rec.act=act;S.mode==='tap'?refreshBlock('act'):renderRec()}
+  else if(a==='tg'){clearTimeout(advT);const h=b.dataset.h,k=b.dataset.v,act={...(S.rec.act||{})};let x=act[h]?[...act[h]]:[];x=x.includes(k)?x.filter(v=>v!==k):[...x,k];
     if(x.length)act[h]=x;else delete act[h];S.rec.act=act;S.mode==='tap'?refreshBlock('act'):renderRec()}
   else if(a==='outt'){clearTimeout(advT);const h=b.dataset.v,act={...(S.rec.act||{})};let x=act[h]?[...act[h]]:[];x=x.includes('out')?x.filter(k=>k!=='out'):['out',...x];
     if(x.length)act[h]=x;else delete act[h];S.rec.act=act;S.mode==='tap'?refreshBlock('act'):renderRec()}
@@ -551,8 +611,9 @@ $('#vRec').addEventListener('click',e=>{const b=e.target.closest('[data-act]');i
   else if(a==='edit'){begin('tap',S.date)}
   else if(a==='home'){stopTTS();S=null;render()}else if(a==='tochart'){S=null;setTab('chart')}});
 $('#vRec').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='vsel'){VOX=t.value;try{localStorage.setItem('kokoro-voice',VOX)}catch(er){}speakNow('この声で読み上げます');return}
   if(t.id==='dpick'&&t.value){pick=t.value;render()}
-  else if(t.id==='oApp'){OPT.app=t.checked;saveOpt()}else if(t.id==='oMania'){OPT.mania=t.checked;saveOpt()}
+  else if(t.id==='oMens'){OPT.mens=t.checked;saveOpt()}else if(t.id==='oWx'){OPT.wx=t.checked;saveOpt()}
   else if(t.type==='time'&&t.dataset.k&&S){const k=t.dataset.k;if(t.value){const[h,m]=t.value.split(':').map(Number);S.rec[k]=h*60+m}else S.rec[k]=null;
     const bl=$('#b-'+k);if(bl)bl.classList.toggle('done',S.rec[k]!=null);updBar()}});
 function setVas(t){if(!S)return;const k=t.dataset.k,v=+t.value;S.rec[k]=v;t.classList.remove('unset');const vv=$('#vv-'+k);if(vv)vv.textContent=labelOf(QK[k],v);
@@ -566,13 +627,15 @@ function sample(){const o={},base=today();const bed=[1395,1410,1440,1380,1470,15
   for(let i=0;i<14;i++){const d=addD(base,i-13),dn=md[i]<-1,we=[0,6].includes(pYmd(d).getDay());
     const act=dn?{9:['game'],12:['rest'],15:['game'],18:['rest'],21:['game']}:we?{9:['chore'],12:['out','people'],15:['out','hobby'],18:['chore'],21:['game']}:{6:['chore'],9:['out','work'],12:['out','work'],15:['out','work'],18:['exer'],21:['game']};
     o[d]={date:d,bed:bed[i],wake:wk[i],awak:[0,1,1,0,2,2,3,2,1,1,0,0,1,0][i],sq:[3,2,2,3,1,1,0,1,2,2,3,3,2,3][i],nap:nps[i],mv:md[i]*15+[3,-4,2,5,-3,1,-6,4,-2,6,-1,3,8,2][i],mot:dn?1:2,anx:md[i]<0?1+(md[i]<-1):0,irr:i===6?2:0,irrT:i===6?[21]:[],anxT:dn?[6]:[],actNote:we?'友だちと映画館で映画を見た':'',
-      app:dn?1:2,mania:i===11?['talk']:i===12?['talk','ideas']:[],med:i===7?1:2,meal:dn?2:3,act,body:dn?['fatigue','headache']:i===12?[]:[],memo:i===6?'朝起きられなかった':i===8?'お薬で気になること：朝ぼーっとする':i===12?'相談したいこと：最近いろいろ思いついて夜ふかししてしまう':''}}return o}
+      app:dn?1:2,mania:i===11?['talk']:i===12?['talk','ideas']:[],med:i===7?1:2,meal:dn?2:3,act,mens:i>=9&&i<=13?[2,3,2,1,1][i-9]:0,wx:['sun','sun','cloud','rain','rain','cloud','sun','sun','cloud','sun','rain','cloud','sun','sun'][i],body:dn?['fatigue','headache']:i===12?[]:[],memo:i===6?'朝起きられなかった':i===8?'お薬で気になること：朝ぼーっとする':i===12?'相談したいこと：最近いろいろ思いついて夜ふかししてしまう':''}}return o}
 const slp=r=>r&&r.bed!=null&&r.wake!=null?((r.wake-r.bed+1440)%1440):null;
 const SQM={3:'◎',2:'○',1:'△',0:'×'},MED={2:'◯',1:'△',0:'×','-1':'—'},APP={3:'多',2:'ふ',1:'少',0:'無'};
 function trackHTML(r,nx){let h='';const act=r.act||{},seg=(a,b)=>b>a?`<i class="s" style="left:${a/14.4}%;width:${(b-a)/14.4}%"></i>`:'';
   for(const[sh]of SLOTS){const all=act[sh]||[],a=all.filter(k=>k!=='out'),L=sh/24*100;if(a.length)h+=`<span class="ab" style="left:${L}%;width:12.5%">${a.map(k=>`<i style="background:${AC[k]}"></i>`).join('')}</span>`;
     if(all.includes('out'))h+=`<span class="ob" style="left:${L}%;width:12.5%"></span>`;
-    let off=2;if((r.anxT||[]).includes(sh)){h+=`<b class="mk a" style="left:calc(${L}% + ${off}px)">不</b>`;off+=16}if((r.irrT||[]).includes(sh))h+=`<b class="mk i" style="left:calc(${L}% + ${off}px)">イ</b>`}
+    const mks=[(r.anxT||[]).includes(sh)?'a':'',(r.irrT||[]).includes(sh)?'i':''].filter(Boolean);
+    if(a.length)h+=`<span class="icr" style="left:${L}%;width:${mks.length?'calc(12.5% - '+(mks.length*15+2)+'px)':'12.5%'}">${a.slice(0,mks.length?2:3).map(k=>ico(k,13)).join('')}</span>`;
+    mks.forEach((m,j)=>{h+=`<b class="mk ${m}" style="left:calc(${L+12.5}% - ${(mks.length-j)*15+1}px)">${m==='a'?'不':'イ'}</b>`})}
   if(r.bed!=null&&r.wake!=null)h+=r.bed>r.wake?seg(0,r.wake):seg(r.bed,r.wake);
   if(nx&&nx.bed!=null&&nx.wake!=null&&nx.bed>nx.wake)h+=seg(nx.bed,1440);
   if(r.nap)h+=`<i class="nap" style="left:${780/14.4}%;width:${Math.min(r.nap,600)/14.4}%"></i>`;
@@ -584,6 +647,7 @@ function drawFig(svg,rows){const W=svg.clientWidth,H=svg.clientHeight;if(!W)retu
     g+=`<text x="${L}" y="${mT-4}" font-size="12" fill="var(--sub)">気分</text><text x="${L}" y="${sT-6}" font-size="12" fill="var(--sub)">睡眠時間</text>`;
     [0,6,12].forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end" font-size="11" fill="var(--sub)">${v}h</text>`);
     rows.forEach((r,i)=>{const s=slp(r);if(s!=null){const bw=Math.max(3,step*.55);g+=`<rect x="${x(i)-bw/2}" y="${sy(Math.min(12,s/60))}" width="${bw}" height="${sB-sy(Math.min(12,s/60))}" rx="2" fill="var(--night)"/>`}
+      if(r.mens>=1)g+=`<rect x="${x(i)-step*.42}" y="${mB+5}" width="${step*.84}" height="5" rx="2.5" fill="#d6455d" opacity="${.35+r.mens*.2}"/>`;
       if(r.mania&&r.mania.length)g+=`<text x="${x(i)}" y="${mT+2}" text-anchor="middle" font-size="12" fill="${MC[2]}">▲</text>`;
       const lab=(n<=14||W>=700||i%2===0);if(lab){const d=pYmd(r.date);g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--sub)">${(d.getMonth()+1)+'/'+d.getDate()}</text>`}});
     const segs=[];let cur=null,pts='';rows.forEach((r,i)=>{const m=mvOf(r);if(m==null){cur=null;return}if(!cur){cur=[];segs.push(cur)}cur.push([x(i),y(m)]);pts+=`<circle cx="${x(i)}" cy="${y(m)}" r="4.5" fill="${mcol(m)}" stroke="var(--bg)" stroke-width="2"/>`});
@@ -599,7 +663,7 @@ function renderChart(){const has=Object.keys(recs).length>0,data=has?recs:sample
   const rows=days.map(d=>data[d]||{date:d,none:1}),got=rows.filter(r=>!r.none);
   const sl=got.map(slp).filter(v=>v!=null),mo=got.map(mvOf).filter(v=>v!=null),md=got.filter(r=>r.med!=null&&r.med>=0),mn=got.filter(r=>r.mania&&r.mania.length);
   const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,as=avg(sl),am=avg(mo);
-  const showApp=true,showMan=true;
+  const showApp=true,showMan=true,showMens=OPT.mens||got.some(r=>r.mens!=null),showWx=OPT.wx||got.some(r=>r.wx!=null);
   $('#vChart').innerHTML=`<div class="chead"><h2 class="q" style="font-size:24px;margin:0">生活記録表</h2><button class="chip" id="pdf">印刷用PDFを保存</button><button class="chip" id="csvb">CSVを保存</button><span class="muted" id="pdfmsg" aria-live="polite"></span></div>
    ${has?'':'<span class="sample">サンプル表示です。記録をつけると、あなたの記録に置き換わります</span>'}
    <div class="chips">${[7,14,28].map(n=>`<button class="chip${n===range?' on':''}" data-r="${n}">${n}日</button>`).join('')}</div>
@@ -609,9 +673,9 @@ function renderChart(){const has=Object.keys(recs).length>0,data=has?recs:sample
    ${showMan?`<div class="stat"><b>${mn.length}日</b><span>躁のサインがあった日</span></div>`:`<div class="stat"><b>${got.length} / ${range}日</b><span>記録した日</span></div>`}</div>
    ${(()=>{const ns=got.filter(r=>r.memo&&r.memo.trim()&&r.memo.trim()!=='特になし');return `<div class="notes"><h3>診察で伝えたいこと・聞きたいこと</h3>${ns.length?`<ul>${ns.map(r=>`<li><b>${esc(fmtD(r.date))}</b>${esc(r.memo.trim())}</li>`).join('')}</ul>`:'<p class="muted" style="margin:0">この期間のメモはまだありません。記録の最後の欄に書くと、ここにまとまります。</p>'}</div>`})()}
    <div class="fig"><svg id="fig" role="img" aria-label="気分と睡眠時間の推移"></svg></div>
-   <div class="legend"><span><i style="background:var(--night)"></i>睡眠</span><span><i style="background:var(--night);opacity:.55;height:7px"></i>昼寝（13時から、長さのみ）</span><span><i style="background:#4fb8e8;height:5px"></i>外出（上の線）</span>${PAL.map(([k,l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')}<span><b class="mk a" style="position:static">不</b>不安が強かった時間帯</span><span><b class="mk i" style="position:static">イ</b>イライラが強かった時間帯</span></div>
+   <div class="legend"><span><i style="background:var(--night)"></i>睡眠</span><span><i style="background:var(--night);opacity:.55;height:7px"></i>昼寝（13時から、長さのみ）</span><span><i style="background:#4fb8e8;height:5px"></i>外出（上の線）</span>${PAL.map(([k,l,c])=>`<span><b class="lg" style="background:${c}">${ico(k,13)}</b>${esc(l)}</span>`).join('')}${showMens?'<span><i style="background:#d6455d;height:5px;opacity:.7"></i>月経（日付の横の●と、気分グラフの下の赤い線）</span>':''}<span><b class="mk a" style="position:static">不</b>不安が強かった時間帯</span><span><b class="mk i" style="position:static">イ</b>イライラが強かった時間帯</span></div>
    <div class="scroll"><table class="log"><thead><tr><th>日付</th><th><div class="axis">${[0,3,6,9,12,15,18,21,24].map((h,i)=>`<span style="left:${i*12.5}%">${h}</span>`).join('')}</div></th><th>睡眠</th><th>中途<br>覚醒</th><th>熟眠感</th><th>昼寝</th><th>気分</th><th>意欲</th><th>不安</th><th>イライラ</th>${showApp?'<th>食欲</th>':''}${showMan?'<th>躁の<br>サイン</th>':''}<th>体の不調</th><th>薬</th><th>食事</th><th>したこと・伝えたいこと</th><th></th></tr></thead>
-   <tbody>${rows.map((r,i)=>{const s=slp(r),nx=rows[i+1]&&!rows[i+1].none?rows[i+1]:data[addD(r.date,1)];return `<tr><td>${esc(fmtD(r.date))}</td><td>${trackHTML(r,nx)}</td>
+   <tbody>${rows.map((r,i)=>{const s=slp(r),nx=rows[i+1]&&!rows[i+1].none?rows[i+1]:data[addD(r.date,1)];return `<tr><td class="dt"><span>${esc(fmtD(r.date))}</span>${showWx&&r.wx?`<span class="wxc" title="${esc(labelOf(QK.wx,r.wx))}">${ico(r.wx,17)}</span>`:''}${showMens&&r.mens?`<span class="mens" title="月経：${esc(labelOf(QK.mens,r.mens))}">${'●'.repeat(r.mens)}</span>`:''}</td><td>${trackHTML(r,nx)}</td>
      <td class="n">${s==null?'':Math.floor(s/60)+':'+pad(s%60)}</td><td class="n">${r.awak==null?'':r.awak>=3?'3+':r.awak}</td><td class="sqm">${r.sq==null?'':SQM[r.sq]}</td><td class="n">${r.nap?r.nap+'分':r.nap===0?'0':''}</td>
      <td>${(m=>m==null?'':`<span class="mc" style="background:${mcol(m)}">${m>0?'+':''}${m}</span>`)(mvOf(r))}</td><td class="n">${r.mot??''}</td><td class="n">${r.anx??''}</td><td class="n">${r.irr??''}</td>
      ${showApp?`<td>${r.app==null?'':APP[r.app]}</td>`:''}${showMan?`<td title="${esc((r.mania||[]).map(k=>ML[k]).join('、'))}">${r.mania==null?'':r.mania.length?'あり('+r.mania.length+')':'なし'}</td>`:''}
@@ -648,10 +712,10 @@ $('#vChart').addEventListener('click',e=>{if(e.target.id==='pdf'){makePDF(e.targ
 
 /* ---------- 書き出し ---------- */
 function csv(){const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-  const head=['日付','就寝','起床','睡眠時間(分)','中途覚醒','眠りの満足度(0-3)','昼寝(分)','気分(-50〜+50)','意欲(0-3)','不安(0-3)','不安が強い時間帯','イライラ(0-3)','イライラが強い時間帯','食欲','躁のサイン','体の不調','服薬','食事(回)',...SLOTS.map(([h,l])=>l+'('+h+'-'+(h+3)+'時)'),'したこと','診察で伝えたいこと','話した内容'];
+  const head=['日付','就寝','起床','睡眠時間(分)','中途覚醒','眠りの満足度(0-3)','昼寝(分)','気分(-50〜+50)','意欲(0-3)','不安(0-3)','不安が強い時間帯','イライラ(0-3)','イライラが強い時間帯','食欲','躁のサイン','体の不調','月経','天気','服薬','食事(回)',...SLOTS.map(([h,l])=>l+'('+h+'-'+(h+3)+'時)'),'したこと','診察で伝えたいこと','話した内容'];
   return [head.join(',')].concat(Object.keys(recs).sort().map(d=>{const r=recs[d],a=r.act||{};
     return [d,r.bed==null?'':fmtT(r.bed),r.wake==null?'':fmtT(r.wake),slp(r),r.awak,r.sq,r.nap,mvOf(r),r.mot,r.anx,(r.anxT||[]).map(h=>SLOTS.find(x=>x[0]===h)[1]).join('・'),r.irr,(r.irrT||[]).map(h=>SLOTS.find(x=>x[0]===h)[1]).join('・'),
-      r.app==null?'':labelOf(QK.app,r.app),r.mania==null?'':labelOf(QK.mania,r.mania),r.body==null?'':labelOf(QK.body,r.body),r.med==null?'':labelOf(QK.med,r.med),r.meal,
+      r.app==null?'':labelOf(QK.app,r.app),r.mania==null?'':labelOf(QK.mania,r.mania),r.body==null?'':labelOf(QK.body,r.body),r.mens==null?'':labelOf(QK.mens,r.mens),r.wx==null?'':labelOf(QK.wx,r.wx),r.med==null?'':labelOf(QK.med,r.med),r.meal,
       ...SLOTS.map(([h])=>(a[h]||[]).map(k=>AL[k]).join('・')),r.actNote,r.memo,r.talk].map(q).join(',')})).join('\n')}
 let DL=null;use('downloads').then(d=>{DL=d});
 function saveCSV(){const m=t=>{const x=$('#pdfmsg');if(x)x.textContent=t};if(!Object.keys(recs).length){m('まだ記録がありません');return}
